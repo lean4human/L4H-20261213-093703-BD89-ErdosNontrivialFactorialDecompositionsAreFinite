@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093703-BD89-ErdosNontrivialFactorialDecompositionsAreFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d8a93ccfd745700181f54fc6312261b256b3d8599733b879fe3096d0662a6945",
+      "source": {
+        "revision": "98dc00cd91521a591c21e53d2aeae3c3b9b9a023",
+        "path": "README.md",
+        "sha256": "ad8ed49116f4f9a29016abe37b3dd1a8c1488cf6e2395023587e40cc2eb6c678",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 8, printed page 70, equation (4) and the definition of a nontrivial solution",
+        "prior_credit": "Paul Erdős gave a criterion in terms of the largest prime factor of two consecutive integers. Florian Luca proved finiteness under the abc conjecture and established an unconditional sparsity result. Mark Vladimir Prizmic formalized the implication from the abc conjecture in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Consider a pair consisting of an integer $n$ and a list $(a_1,\\ldots,a_k)$ satisfying the given assumptions and the equation\n$$\nn! = a_1!a_2!\\cdots a_k!\n$$\nAre there only finitely many such pairs?",
+          "title": "Erdős Problem 373 on the Finiteness of Nontrivial Factorial Decompositions",
+          "value": "The formal statement fixes what counts as a nontrivial factorization of a factorial and gives proofs and disproofs a common target for all numbers of factors."
+        },
+        "zh": {
+          "statement": "满足下列条件及方程\n$$\nn! = a_1!a_2!\\cdots a_k!\n$$\n的整数 $n$ 与序列 $(a_1,\\ldots,a_k)$ 组成的二元组是否只有有限多个？",
+          "title": "Erdős 第 373 题中的非平凡阶乘分解有限性",
+          "value": "形式化题面明确了阶乘非平凡分解的定义，为任意因子个数下的有限性证明或否证给出统一目标。"
+        }
+      }
+    }
+  }
 }
