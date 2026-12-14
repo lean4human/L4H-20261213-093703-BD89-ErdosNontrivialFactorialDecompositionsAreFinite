@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "同一 n 的不同合法序列分别计数。例如 n 为十时，七与六组成的序列和七、五、三组成的序列各给一解。",
+      "clause": "finite-pairs-en",
+      "conclusion": "证明 wishpool_target_prop 给出整个解集有限。证明其否定给出整个解集无限，从而回答原问的另一方向。",
+      "definitions": "二元组 p 的第一分量是 n，第二分量是参数序列，序列长度就是 k。Set.Finite 作用于满足整段谓词的子集。",
+      "dependencies": "Set.Finite 是 Mathlib 的集合有限性。每个固定 n 的序列长度受二的 k 次方不超过 n 的阶乘约束。",
+      "hypotheses": "每个二元组须同时符合阶乘等式、非递增序列、最大自变量的严格上界以及每项至少为二。",
+      "nonvacuity": "十的阶乘同时等于七的阶乘乘六的阶乘和七、五、三的阶乘之积。这两个二元组满足严格上界。",
+      "quantifiers": "有限性的对象是所有正整数 n 和所有有限正长度序列汇成的一个解集。k 随序列变化，也随 n 变化，原问没有预先固定它。",
+      "scope_and_credit": "Bloom 索引第 373 题要求全体非平凡解的有限性。1980 年专著第 70 页的 Hickerson 最大解猜想另有具体极值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个固定 n 只有有限多个合法列表，因为项数由阶乘乘积约束，且每项的取值都在二到 n 减二之间。",
+      "clause": "finite-pairs-zh",
+      "conclusion": "中文问句与英文问句都由同一个 Set.Finite 判定。否定形式要求无限多个二元组，有限个新解仍可与有限性相容。",
+      "definitions": "有序序列在 Lean 中是自然数列表。列表记录每项及其出现次数，二元积类型同时记录等式左端自变量。",
+      "dependencies": "自然数的阶乘和数学库关于集合有限性的含义足以读出该量词范围。闭合命题没有任何外部数论假设参数。",
+      "hypotheses": "「下列条件」指同一冻结稿的中文假设，包括 n 和 k 的正性、排序、首项严格上界及末项下界。",
+      "nonvacuity": "九的阶乘等于七、三、三、二的阶乘之积，中文的二元组与 Lean 的成员可以用这个重复项实例逐项核对。",
+      "quantifiers": "中文的「有限多个」量化满足条件的整数与序列组成的各个二元组。序列长度取遍允许的正整数。",
+      "scope_and_credit": "中文题名和正文覆盖 Erdős 第 373 题的任意长度情形。Surányi 的两因子唯一性问题仅覆盖其中一个子范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空列表乘积为一。正 n 中仅 n 等于一时会通过该等式，首项约束再将它排除。重复项各自参与乘积。",
+      "clause": "factorial-equation",
+      "conclusion": "Lean 等式两边与题面一一对应，尤其左端只有一个阶乘，右端用每个列表位置各贡献一次阶乘。",
+      "definitions": "Nat.factorial 是自然数阶乘。map 逐个取右端阶乘，prod 将结果相乘。中英文陈列等式逐字相同。",
+      "dependencies": "等式只使用 Mathlib 的自然数阶乘及列表 map 和 prod。固定 Formal Conjectures 的 Erdos373.S 采用同一乘积。",
+      "hypotheses": "等式与排序、首项严格上界和逐项下界同时成立。仅有阶乘等式会纳入最大自变量为 n 减一的平凡解。",
+      "nonvacuity": "取 n 为九且列表为七、三、三、二，右端乘积为 5040 乘 6 乘 6 乘 2，等于 362880，即九的阶乘。",
+      "quantifiers": "左边是本二元组的单个 n，右边把本二元组列表中的每个位置都纳入乘积，位置总数等于该列表的长度。",
+      "scope_and_credit": "阶乘等式见 1980 年专著第 70 页式（4）、1976 年原文式（7）及式（28），并在 Bloom 第 373 题中直接显示。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零或一时自然数减一为零，严格小于零不成立。空表默认首项为零，且在 n 至少为二时空乘积一与 n 的阶乘不等。",
+      "clause": "positive-domains-en",
+      "conclusion": "两种语言要求正 n 与正 k。所有 Lean 成员都符合这两个正性条件，每个符合题面条件的候选可按原顺序编码。",
+      "definitions": "正整数通过自然数编码。Lean 中的列表原生有限，有长度和元素位置，因而无需另外存入 k。",
+      "dependencies": "正性判断依赖 Nat 的截断减法、Nat 的默认值零、List.headI 的空表分支及空乘积为一。",
+      "hypotheses": "冻结 Lean 使用等式、headI 上界与逐项下界联合实现题面的正性。首项小于自然数 n 减一蕴含 n 至少为二。",
+      "nonvacuity": "n 取十、列表取七和六时，n 与列表长度均为正，且两项满足额外的下界与首项限制。",
+      "quantifiers": "外层遍历所有自然数 n 和列表。k 隐含为单个候选列表的长度，逐项谓词只作用于该列表的成员。",
+      "scope_and_credit": "1976 年定理 2 的证明在印本第 40 页用带终项下界的有限乘积表示候选解，Bloom 索引同样写出末项至少为二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单元素列表允许作为初始候选，但唯一元素至少为二且至多为 n 减二，阶乘在该范围严格递增，故单元素候选无解。",
+      "clause": "positive-domains-zh",
+      "conclusion": "任一 Lean 成员给出中文所需的正长度序列。任一中文合法解按位置写成自然数列表后给出 Lean 成员。",
+      "definitions": "自然数类型保留所有可能的正整数坐标。列表与正长度索引序列逐位置相对应，列表不会引入无限序列。",
+      "dependencies": "空列表的行为来自 headI 和 List.prod，单元素排除使用二以上自然数阶乘的单调性。所有判断都在同一个候选二元组上进行。",
+      "hypotheses": "Lean 的逐元素限制使各 a 至少为二。空表在 n 至多为一时过不了严格上界，在其余 n 下过不了阶乘等式。",
+      "nonvacuity": "十六的阶乘等于十四、五、二的阶乘之积。这个例子给出正的左端自变量和长度为三的序列，且所有自变量均为正整数。",
+      "quantifiers": "中文限定 n 和 k 都为正整数，并对从首项至末项的每个位置要求正整数取值。Lean 从列表长度读取 k。",
+      "scope_and_credit": "1980 年式（4）在该段采用乘积记法。明确的二下界由 1976 年印本第 40 页式（28）及第 373 题索引交叉印证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairwise 自身对空表和单元素表成立。非空性和单因子无解分别由阶乘等式与首项限制等其余条件保证。",
+      "clause": "weak-order-with-repetitions",
+      "conclusion": "排序将同一因子多重集表示为一个列表。Pairwise 允许相等，因此保留原题允许重复的分解。",
+      "definitions": "使用较早位置大于等于较晚位置的非递增顺序。等值相邻或等值跨位置都满足该关系。",
+      "dependencies": "使用 List.Pairwise 的按位置定义和自然数序的传递性。阶乘乘积用列表表示因子重数。",
+      "hypotheses": "自然数大小关系具有传递性，故相邻比较与任意先后位置比较等价。阶乘乘积保持重复因子各自的出现次数。",
+      "nonvacuity": "九的阶乘的非平凡分解包含连续两个三。两个相等位置满足大于等于并贡献两个三的阶乘。",
+      "quantifiers": "Pairwise 要求列表中任意较早位置的值大于等于任意较晚位置的值。中文和英文的相邻链式不等式通过传递性给出同一条件。",
+      "scope_and_credit": "1980 年式（4）的弱降序及 1976 年列出的九的阶乘分解都支持保留重数。第 373 题索引也给出该重复实例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项恰为 n 减二允许出现。首项恰为 n 减一违反严格比较。n 为零或一时右边截断为零。",
+      "clause": "strict-largest-factor-bound",
+      "conclusion": "Lean 的严格比较恰好实现两种语言中的 n 减一大于 a₁，排除通过约去前一个阶乘得到的平凡族。",
+      "definitions": "在非空列表中 headI 给出 a₁。对可行的 n，首项严格小于 n 减一等价于首项至多为 n 减二。",
+      "dependencies": "这里使用 List.headI、自然数上的截断减法和严格序。其余项受同一上界需要列表的 Pairwise 条件。",
+      "hypotheses": "排序使首项是最大自变量。阶乘等式和其余因子的大小限制给出原文的非平凡解语境。",
+      "nonvacuity": "十六的阶乘分解中首项十四正好等于 n 减二。首项十五、后接四个二也满足阶乘等式，但被这项上界排除。",
+      "quantifiers": "上界施加于每个候选列表的首项，并与同一候选的 n 比较。非递增顺序再将此上界传到每个后续位置。",
+      "scope_and_credit": "1980 年专著第 70 页明确用 a₁ 至多为 n 减二定义非平凡解。1976 年式（28）把同一上界写入比较链。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二作为参数允许出现。零和一即使让等式数值保持成立也违反逐项限制。空表由其他合取条件排除。",
+      "clause": "minimum-factor-argument",
+      "conclusion": "该行实现原问中的 aₖ 至少为二，同时排除用 0! 或 1! 保持乘积而任意延长列表。",
+      "definitions": "自然数上的 1 < a 等价于 a 至少为二。列表非空并已排序时，末项至少为二等价于每项至少为二。",
+      "dependencies": "依赖自然数的严格序、列表成员关系以及排序向前传递下界的性质。无额外数论前提。",
+      "hypotheses": "与 Pairwise 合用时可把末项下界传给所有前项。全称成员判断与阶乘等式和首项限制共同约束候选。",
+      "nonvacuity": "十六的阶乘等于十四的阶乘乘五的阶乘再乘二的阶乘，展示末项等于二的可行边界。",
+      "quantifiers": "全称量词只遍历当前列表的成员。每个出现位置都受该限制，包括相同值的多个位置。",
+      "scope_and_credit": "末项二下界可在 1976 年印本第 40 页式（28）与冻结的 Bloom 第 373 题原串直接核实。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9e056d384c2e04418c25a63386e1ace5f0caf7c71be93eabf7461a227707086",
+  "repository": "lean4human/L4H-20261213-093703-BD89-ErdosNontrivialFactorialDecompositionsAreFinite",
+  "reviewer_operation": "site-review-v3Z8t-1GODvwMXPQV8Le240ev8KOJGeX5IwdixAGdyk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bloom 第 373 题的固定快照写出任意 k 的阶乘乘积分解与 n 减一严格大于首项、非递增与末项至少为二。1980 年专著印本第 70 页式（4）及随后的文字定义非平凡解，1976 年印本第 40 页式（28）补齐显式下界。两种语言的题面和 Lean 集合均计全体合格的 n 与列表二元组。每个固定 n 仅有有限多个列表，因为每项阶乘至少为二，所以 2 的 k 次方至多为 n 的阶乘，且每项至多为 n 减二。故全体二元组有限也等价于可出现的 n 有限。原书的条件论证、后续条件证明、密度界、两因子特例以及更强的具体解猜想均按各自适用范围读取。",
+  "source_digest": "80f6ddbc9287da6336b8a806ae38ef983929ccc85e832aafd14d37817a952672",
+  "target_id": "proposition"
+}

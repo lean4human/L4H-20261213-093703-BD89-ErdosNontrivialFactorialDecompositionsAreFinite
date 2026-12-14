@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a pair consisting of an integer $n$ and a list $(a_1,\\ldots,a_k)$ satisfying the given assumptions and the equation\n$$\nn! = a_1!a_2!\\cdots a_k!\n$$\nAre there only finitely many such pairs?",
+      "id": "finite-pairs-en",
+      "lean_fragment": "Set.Finite {p : ℕ × List ℕ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足下列条件及方程\n$$\nn! = a_1!a_2!\\cdots a_k!\n$$\n的整数 $n$ 与序列 $(a_1,\\ldots,a_k)$ 组成的二元组是否只有有限多个？",
+      "id": "finite-pairs-zh",
+      "lean_fragment": "Set.Finite {p : ℕ × List ℕ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn! = a_1!a_2!\\cdots a_k!\n$$",
+      "id": "factorial-equation",
+      "lean_fragment": "Nat.factorial p.1 = (p.2.map Nat.factorial).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ and $k$ be positive integers, and let $a_1,\\ldots,a_k$ be positive integers with",
+      "id": "positive-domains-en",
+      "lean_fragment": "p : ℕ × List ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n$ 和 $k$ 为正整数，$a_1,\\ldots,a_k$ 为正整数，且",
+      "id": "positive-domains-zh",
+      "lean_fragment": "p : ℕ × List ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn-1>a_1\\ge a_2\\ge\\cdots\\ge a_k\\ge 2\n$$\nRepetitions are allowed.",
+      "id": "weak-order-with-repetitions",
+      "lean_fragment": "p.2.Pairwise (· ≥ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn-1>a_1\\ge a_2\\ge\\cdots\\ge a_k\\ge 2\n$$\n允许序列元素重复。对 $a_1$ 的上界排除了最大因子为 $(n-1)!$ 的分解。",
+      "id": "strict-largest-factor-bound",
+      "lean_fragment": "p.2.headI < (p.1 - 1 : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-1>a_1\\ge a_2\\ge\\cdots\\ge a_k\\ge 2",
+      "id": "minimum-factor-argument",
+      "lean_fragment": "∀ a ∈ p.2, 1 < a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f6daac6dc05fbc97244d52e80bf9f0ef77fb1454",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a common target for a proof of finiteness or a proof that infinitely many admissible decompositions exist. It covers every finite factor count and counts a sorted list with its repetitions for each left-hand argument.",
+      "credit": "Paul Erdős discussed the problem in 1976, and Erdős and Ronald L. Graham recorded the nontriviality condition in their 1980 monograph. Thomas F. Bloom indexes it as Erdős Problem 373. Florian Luca proved conditional finiteness under the abc conjecture and unconditional sparsity of the possible left arguments. Mark Vladimir Prizmic formalized the conditional implication in Lean.",
+      "motivation": "Whenever n is a power of two, the quotient of the factorial of n by the preceding factorial is a product of copies of the factorial of two. This supplies infinitely many decompositions using the preceding factorial. The question asks whether only finitely many decompositions survive after requiring every argument on the right to be at most n minus two.",
+      "statement": "Consider a pair consisting of an integer $n$ and a list $(a_1,\\ldots,a_k)$ satisfying the given assumptions and the equation\n$$\nn! = a_1!a_2!\\cdots a_k!\n$$\nAre there only finitely many such pairs?",
+      "title": "Erdős Problem 373 on the Finiteness of Nontrivial Factorial Decompositions"
+    },
+    "zh": {
+      "contribution": "冻结目标用左端自变量和保留重复项的有序列表记录每个解，覆盖任意有限因子个数。证明该命题回答有限，证明其否定回答存在无限多个合格分解。",
+      "credit": "Paul Erdős 在 1976 年论文中讨论了这个问题。Erdős 与 Ronald L. Graham 在 1980 年专著中说明了非平凡条件。Thomas F. Bloom 将它编为 Erdős 第 373 题。Florian Luca 在 abc 猜想下证明有限性，并无条件证明可能的左端自变量很稀疏。Mark Vladimir Prizmic 将这个条件性蕴含形式化为 Lean 定理。",
+      "motivation": "若允许右边最大因子是前一个阶乘，那么当左端的自变量是二的幂时，约去前一个阶乘后可用若干个二的阶乘得到一族平凡解。原问把右端自变量都限制在左端自变量减二以内，再问解是否有限。",
+      "statement": "满足下列条件及方程\n$$\nn! = a_1!a_2!\\cdots a_k!\n$$\n的整数 $n$ 与序列 $(a_1,\\ldots,a_k)$ 组成的二元组是否只有有限多个？",
+      "title": "Erdős 第 373 题中的非平凡阶乘分解有限性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093703-BD89-ErdosNontrivialFactorialDecompositionsAreFinite",
+  "review_scope": {
+    "boundary_cases": "n 为零或一时截断减法令严格上界失败。n 至少为二时空乘积一无法达到 n 的阶乘。一项因子也因严格上界和阶乘递增而无法满足等式。首项为 n 减二、末项为二以及重复项均获保留。",
+    "correspondence": {
+      "conclusion": "Set.Finite 断言所有满足条件的二元组形成一个有限集。证明给出有限性，否证证明这一集合无限。有限枚举和密度零无法单独解决该问。",
+      "correspondence": "英中文两套冻结题面与管理记录逐字一致。将候选按位置编码为自然数列表，利用弱序的传递性及空表排除，可在题面解和 Lean 集合成员之间逐项往返。",
+      "definitions": "一个解由自然数 n 与一个非递增的有限自然数列表组成。列表长度恢复 k，阶乘逐项相乘，重复参数依原列表计重。首项是最大的右端自变量。",
+      "hypotheses": "参数下界为二，首项严格小于 n 减一，并要求阶乘乘积等于 n 的阶乘。正 n 和正 k 可由 Lean 条件推出。无固定因子个数或 abc 前提。",
+      "reviewer": "site-review-v3Z8t-1GODvwMXPQV8Le240ev8KOJGeX5IwdixAGdyk",
+      "scope": "审查限于 Erdős 第 373 题的无条件有限性。1976 年定理 2、Luca 和 Palomar 的 abc 蕴含、两因子估计以及 Hickerson 的最大解或完整列表猜想分别对应带额外条件、范围限制或更强的结论。",
+      "source_statement": "冻结的 Bloom 第 373 题明确要求全部非平凡分解有限。1980 年专著第 8 节印本第 70 页式（4）在最大素因子极限的条件陈述中写出同一方程及非平凡定义。1976 年印本第 28 页式（7）和第 40 页式（28）给出更早的对应文本。"
+    },
+    "dependencies": "Target.lean 只导入 Mathlib，使用自然数阶乘、列表、自然数序和集合有限性。固定 Formal Conjectures 的开放声明给出对应定义，Palomar 则提供接收 abc 假设的独立条件定理。",
+    "domains": "Lean 对所有自然数 n 和所有有限自然数列表形成一个集合。正 n 与非空性由合取条件给出，所有列表元素至少为二，长度不限于二。",
+    "nonvacuity": "十的阶乘等于七的阶乘乘六的阶乘。九的阶乘等于七、三、三、二的阶乘之积。十六的阶乘等于十四、五、二的阶乘之积。",
+    "preparer": "site-publication-f6daac6dc05fbc97244d52e80bf9f0ef77fb1454",
+    "reviewer": "site-review-v3Z8t-1GODvwMXPQV8Le240ev8KOJGeX5IwdixAGdyk",
+    "source_sha256": "80f6ddbc9287da6336b8a806ae38ef983929ccc85e832aafd14d37817a952672",
+    "target_digest": "d8a93ccfd745700181f54fc6312261b256b3d8599733b879fe3096d0662a6945"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 8, printed page 70, equation (4) and the definition of a nontrivial solution",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős gave a criterion in terms of the largest prime factor of two consecutive integers. Florian Luca proved finiteness under the abc conjecture and established an unconditional sparsity result. Mark Vladimir Prizmic formalized the implication from the abc conjecture in Lean.",
+    "revision": "f6daac6dc05fbc97244d52e80bf9f0ef77fb1454",
+    "sha256": "80f6ddbc9287da6336b8a806ae38ef983929ccc85e832aafd14d37817a952672"
+  },
+  "source_digest": "80f6ddbc9287da6336b8a806ae38ef983929ccc85e832aafd14d37817a952672",
+  "sources": {
+    "README.md": {
+      "sha256": "80f6ddbc9287da6336b8a806ae38ef983929ccc85e832aafd14d37817a952672"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Finite {p : ℕ × List ℕ |\n  Nat.factorial p.1 = (p.2.map Nat.factorial).prod ∧\n    p.2.Pairwise (· ≥ ·) ∧\n    p.2.headI < (p.1 - 1 : ℕ) ∧\n    ∀ a ∈ p.2, 1 < a}\n)\n",
+    "state": "preparing",
+    "target_digest": "d8a93ccfd745700181f54fc6312261b256b3d8599733b879fe3096d0662a6945"
+  },
+  "target_id": "proposition"
+}
